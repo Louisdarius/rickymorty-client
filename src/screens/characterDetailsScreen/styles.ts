@@ -1,0 +1,105 @@
+import { StyleSheet } from "react-native";
+
+export const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    backgroundColor: "#23272F",
+    paddingHorizontal: 16,
+    paddingTop: 12,
+  },
+  center: {
+    flex: 1,
+    alignItems: "center",
+    justifyContent: "center",
+    backgroundColor: "#23272F",
+  },
+  errorText: {
+    color: "red",
+    fontSize: 16,
+  },
+  image: {
+    width: "100%",
+    height: 300,
+    borderRadius: 20,
+    marginBottom: 12,
+    backgroundColor: "#292D36",
+  },
+  imagePlaceholder: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  headerRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 12,
+  },
+  name: {
+    color: "#52EDC8",
+    fontSize: 28,
+    fontWeight: "bold",
+    flexShrink: 1,
+  },
+  favoriteButton: {
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 20,
+    marginLeft: 10,
+  },
+  favorited: { backgroundColor: "#FC5C65" },
+  notFavorited: { borderWidth: 1, borderColor: "#52EDC8" },
+  favoriteButtonText: {
+    color: "#fff",
+    fontWeight: "600",
+    fontSize: 16,
+  },
+  infoBlock: {
+    flexDirection: "row",
+    marginBottom: 8,
+  },
+  label: { flex: 1, color: "#aaa", fontWeight: "600", fontSize: 16 },
+  value: { flex: 2, color: "#fff", fontSize: 16 },
+  comment: {
+    backgroundColor: "#292D36",
+    padding: 12,
+    borderRadius: 16,
+    marginBottom: 6,
+  },
+  commentUser: {
+    color: "#52EDC8",
+    fontSize: 12,
+    fontWeight: "700",
+    marginBottom: 4,
+  },
+  commentText: { color: "#ddd", fontSize: 14 },
+  commentDate: {
+    textAlign: "right",
+    fontSize: 10,
+    color: "#666",
+    marginTop: 4,
+  },
+  input: {
+    backgroundColor: "#181A20",
+    color: "#fff",
+    borderRadius: 8,
+    borderWidth: 1,
+    borderColor: "#52EDC8",
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    fontSize: 15,
+    marginTop: 8,
+    minHeight: 38,
+  },
+  commentButton: {
+    backgroundColor: "#52EDC8",
+    marginTop: 10,
+    alignItems: "center",
+    paddingVertical: 10,
+    borderRadius: 50,
+  },
+  commentButtonText: {
+    color: "#23272F",
+    fontWeight: "bold",
+    fontSize: 16,
+  },
+});
