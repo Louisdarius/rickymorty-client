@@ -25,67 +25,74 @@ export default function EpisodesListScreen({ navigation }: EpisodesListProps) {
   const onSearchChange = useCallback((text: string) => {
     setSearchText(text);
 
-    // Clear the previous timeout
+    // Clear previous timeout
     if (debounceTimeoutRef.current) {
       clearTimeout(debounceTimeoutRef.current);
     }
 
-    // Set a new timeout to update the search query
+    // Debounce update to search query
     debounceTimeoutRef.current = setTimeout(() => {
       setSearchQuery(text);
     }, 500);
   }, []);
 
-  if (loading && !data) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color="#52EDC8" />
-      </View>
-    );
-  }
-
-  if (error) {
-    return (
-      <View style={styles.center}>
-        <Text style={{ color: "red" }}>Failed to load episodes.</Text>
-      </View>
-    );
-  }
-
   return (
     <View style={styles.container}>
+      {/* Search Bar - Always mounted */}
       <TextInput
-        placeholder="Search Episodes..."
+        placeholder='Search Episodes...'
         value={searchText}
         onChangeText={onSearchChange}
         style={styles.searchBox}
-        placeholderTextColor="#888"
+        placeholderTextColor='#888'
         autoCorrect={false}
-        autoCapitalize="none"
-        returnKeyType="search"
+        autoCapitalize='none'
+        returnKeyType='search'
         blurOnSubmit={false}
-        clearButtonMode="while-editing"
-        keyboardType="default"
-        textContentType="none"
+        clearButtonMode='while-editing'
+        keyboardType='default'
+        textContentType='none'
       />
 
-      <FlatList
-        data={data?.episodes ?? []}
-        keyExtractor={(item) => item.id}
-        renderItem={({ item }) => (
-          <EpisodeCard
-            episode={item}
-            onPress={() =>
-              navigation.navigate("EpisodeDetail", { id: item.id })
-            }
-          />
-        )}
-        contentContainerStyle={{ paddingBottom: 24 }}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="none"
-        removeClippedSubviews={false}
-      />
+      {/* Error State */}
+      {error && (
+        <View style={styles.center}>
+          <Text style={{ color: "red" }}>Failed to load episodes.</Text>
+        </View>
+      )}
+
+      {/* Loading State (first load) */}
+      {loading && (!data || !data.episodes) ? (
+        <View style={styles.center}>
+          <ActivityIndicator size='large' color='#52EDC8' />
+        </View>
+      ) : (
+        <FlatList
+          data={data?.episodes ?? []}
+          keyExtractor={item => item.id}
+          renderItem={({ item }) => (
+            <EpisodeCard
+              episode={item}
+              onPress={() =>
+                navigation.navigate("EpisodeDetail", { id: item.id })
+              }
+            />
+          )}
+          contentContainerStyle={{ paddingBottom: 24 }}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps='handled'
+          keyboardDismissMode='none'
+          removeClippedSubviews={false}
+          // ✅ Fixed: Don't pass `false`, return null when loading
+          ListEmptyComponent={
+            !loading ? (
+              <View style={styles.center}>
+                <Text>No episodes found.</Text>
+              </View>
+            ) : null
+          }
+        />
+      )}
     </View>
   );
 }

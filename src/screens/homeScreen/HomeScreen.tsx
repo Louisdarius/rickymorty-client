@@ -78,7 +78,7 @@ export default function HomeScreen({ navigation }: any) {
       });
 
       if (moreData?.characters?.length) {
-        setItems((prevItems) => [...prevItems, ...moreData.characters]);
+        setItems(prevItems => [...prevItems, ...moreData.characters]);
         setOffset(newOffset);
         // If we got fewer items than requested, we've reached the end
         if (moreData.characters.length < LIMIT) {
@@ -187,14 +187,14 @@ export default function HomeScreen({ navigation }: any) {
       </View>
       <TextInput
         style={styles.search}
-        placeholder="🔍 Search by name..."
+        placeholder='🔍 Search by name...'
         value={searchText}
         onChangeText={onSearch}
-        placeholderTextColor="#aaa"
-        clearButtonMode="while-editing"
+        placeholderTextColor='#aaa'
+        clearButtonMode='while-editing'
         autoCorrect={false}
-        autoCapitalize="none"
-        returnKeyType="search"
+        autoCapitalize='none'
+        returnKeyType='search'
         blurOnSubmit={false}
       />
       <FilterBar
@@ -212,7 +212,7 @@ export default function HomeScreen({ navigation }: any) {
           <FlatList
             data={items}
             numColumns={2}
-            keyExtractor={(item) => item.id}
+            keyExtractor={item => item.id}
             renderItem={({ item }) => (
               <CharacterCard
                 character={item}
@@ -227,17 +227,17 @@ export default function HomeScreen({ navigation }: any) {
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={onRefresh}
-                tintColor="#52EDC8"
+                tintColor='#52EDC8'
               />
             }
-            keyboardShouldPersistTaps="handled"
-            keyboardDismissMode="none"
+            keyboardShouldPersistTaps='handled'
+            keyboardDismissMode='none'
             ListFooterComponent={
               (networkStatus === 3 || isLoadingMore) && items.length > 0 ? (
                 <ActivityIndicator
                   style={{ margin: 16 }}
-                  size="large"
-                  color="#52EDC8"
+                  size='large'
+                  color='#52EDC8'
                 />
               ) : hasMoreData && items.length > 0 ? (
                 <TouchableOpacity

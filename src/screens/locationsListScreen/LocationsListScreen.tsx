@@ -27,68 +27,75 @@ export default function LocationsListScreen({
   const onSearchChange = useCallback((text: string) => {
     setSearchText(text);
 
-    // Clear the previous timeout
+    // Clear previous timeout
     if (debounceTimeoutRef.current) {
       clearTimeout(debounceTimeoutRef.current);
     }
 
-    // Set a new timeout to update the search query
+    // Debounce update to search query
     debounceTimeoutRef.current = setTimeout(() => {
       setSearchQuery(text);
     }, 500);
   }, []);
 
-  if (loading && !data) {
-    return (
-      <View style={styles.center}>
-        <ActivityIndicator size="large" color="#52EDC8" />
-      </View>
-    );
-  }
-
-  if (error) {
-    return (
-      <View style={styles.center}>
-        <Text style={{ color: "red" }}>Failed to load locations.</Text>
-      </View>
-    );
-  }
-
   return (
     <View style={styles.container}>
+      {/* Search Box - Always mounted */}
       <TextInput
-        placeholder="Search Locations..."
+        placeholder='Search Locations...'
         value={searchText}
         onChangeText={onSearchChange}
         style={styles.searchBox}
-        placeholderTextColor="#888"
+        placeholderTextColor='#888'
         autoCorrect={false}
-        autoCapitalize="none"
-        returnKeyType="search"
+        autoCapitalize='none'
+        returnKeyType='search'
         blurOnSubmit={false}
-        clearButtonMode="while-editing"
-        keyboardType="default"
-        textContentType="none"
+        clearButtonMode='while-editing'
+        keyboardType='default'
+        textContentType='none'
       />
 
-      <FlatList
-        data={data?.locations ?? []}
-        keyExtractor={(item) => item.id}
-        numColumns={2}
-        renderItem={({ item }) => (
-          <LocationCard
-            location={item}
-            onPress={() =>
-              navigation.navigate("LocationDetail", { id: item.id })
-            }
-          />
-        )}
-        contentContainerStyle={{ paddingBottom: 24 }}
-        showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="none"
-        removeClippedSubviews={false}
-      />
+      {/* Error Message */}
+      {error && (
+        <View style={styles.center}>
+          <Text style={{ color: "red" }}>Failed to load locations.</Text>
+        </View>
+      )}
+
+      {/* Loading Indicator or List */}
+      {loading && (!data || !data.locations) ? (
+        <View style={styles.center}>
+          <ActivityIndicator size='large' color='#52EDC8' />
+        </View>
+      ) : (
+        <FlatList
+          data={data?.locations ?? []}
+          keyExtractor={item => item.id}
+          numColumns={2}
+          renderItem={({ item }) => (
+            <LocationCard
+              location={item}
+              onPress={() =>
+                navigation.navigate("LocationDetail", { id: item.id })
+              }
+            />
+          )}
+          contentContainerStyle={{ paddingBottom: 24 }}
+          showsVerticalScrollIndicator={false}
+          keyboardShouldPersistTaps='handled'
+          keyboardDismissMode='none'
+          removeClippedSubviews={false}
+          // ✅ Correct ListEmptyComponent — returns null when loading
+          ListEmptyComponent={
+            !loading ? (
+              <View style={styles.center}>
+                <Text>No locations found.</Text>
+              </View>
+            ) : null
+          }
+        />
+      )}
     </View>
   );
 }
